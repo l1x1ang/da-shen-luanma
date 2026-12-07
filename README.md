@@ -13,7 +13,7 @@
 
 ## 使用
 
-在线使用：启用 GitHub Pages 后访问 `https://<你的用户名>.github.io/<仓库名>/`
+在线使用：https://l1x1ang.github.io/da-shen-luanma/
 
 本地使用：下载 `index.html`，用浏览器打开即可。
 
