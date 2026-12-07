@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大神牌乱码转换器</title>
+<style>
+:root{--desk:#008080;--face:#c0c0c0;--hi:#ffffff;--hi2:#dfdfdf;--sh:#808080;--dk:#000000;--field:#ffffff;--ink:#000000;--t1:#000080;--t2:#1084d0;--tink:#ffffff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--desk:#0b2b2b;--face:#2e2e2e;--hi:#6a6a6a;--hi2:#4a4a4a;--sh:#161616;--dk:#000000;--field:#0e0e0e;--ink:#e6e6e6;--t1:#1a1a5e;--t2:#2e5f8a;--tink:#ffffff;color-scheme:dark}}
+:root[data-theme="dark"]{--desk:#0b2b2b;--face:#2e2e2e;--hi:#6a6a6a;--hi2:#4a4a4a;--sh:#161616;--dk:#000000;--field:#0e0e0e;--ink:#e6e6e6;--t1:#1a1a5e;--t2:#2e5f8a;--tink:#ffffff;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:14px/1.5 "MS Sans Serif",Tahoma,SimSun,"Songti SC","Microsoft YaHei",sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:16px 10px 64px}
+.raised{box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--hi2)}
+.sunken{box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--hi2),inset 2px 2px var(--dk)}
+.thin{box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh)}
+.dither{background:conic-gradient(var(--hi) 25%,var(--face) 0 50%,var(--hi) 0 75%,var(--face) 0) 0 0/2px 2px}
+.win{background:var(--face);padding:3px}
+.title{display:flex;align-items:center;gap:6px;padding:3px 3px 3px 5px;background:linear-gradient(90deg,var(--t1),var(--t2));color:var(--tink);font-weight:bold;font-size:14px}
+.title .ico{width:16px;height:16px;background:var(--face);color:var(--dk);font-size:11px;line-height:16px;text-align:center;font-weight:bold}
+.title .name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{width:18px;height:16px;margin-left:2px;background:var(--face);color:var(--ink);font:bold 12px/16px Tahoma,sans-serif;text-align:center}
+.body{padding:12px 10px 8px}
+.grp{border:1px solid var(--sh);box-shadow:1px 1px 0 var(--hi);margin:0 0 14px;padding:10px 10px 10px;min-width:0}
+.grp legend{padding:0 4px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.m,.copy{background:var(--face);color:var(--ink);border:0;font:inherit;padding:6px 14px;cursor:pointer}
+.m,.copy{box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--hi2)}
+.m.on,.m:active,.copy:active{box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--dk),inset -2px -2px var(--hi2),inset 2px 2px var(--sh)}
+.m.on{background:conic-gradient(var(--hi) 25%,var(--face) 0 50%,var(--hi) 0 75%,var(--face) 0) 0 0/2px 2px;font-weight:bold}
+.m:focus-visible,.copy:focus-visible{outline:1px dotted var(--ink);outline-offset:-5px}
+textarea{display:block;width:100%;min-height:120px;resize:vertical;border:0;background:var(--field);color:var(--ink);padding:6px;font-family:"SimSun-ExtB","MingLiU-ExtB","Noto Serif CJK SC","Hanazono Mincho",SimSun,"Songti SC",serif;font-size:18px;line-height:1.6;border-radius:0;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--hi2),inset 2px 2px var(--dk)}
+textarea:focus{outline:none}
+.tools{display:flex;justify-content:flex-end;margin-top:10px}
+.status{display:flex;gap:2px;margin-top:4px;font-size:12px}
+.status span{padding:2px 8px}
+.status .l{flex:1}
+.note{font-size:12px;line-height:1.6;margin:0}
+.tray{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:4px;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));background:var(--face);box-shadow:inset 0 1px 0 var(--hi2),inset 0 2px 0 var(--hi);z-index:5}
+.start{display:flex;align-items:center;gap:5px;padding:3px 8px;font-weight:bold;background:var(--face)}
+.flag{display:inline-block;width:14px;height:14px;background:conic-gradient(#e02020 25%,#20a020 0 50%,#2040e0 0 75%,#f0c000 0)}
+.task{flex:1;max-width:220px;padding:3px 8px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clock{margin-left:auto;padding:3px 10px;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<div class="win raised">
+  <div class="title">
+    <span class="ico">乱</span>
+    <span class="name">大神牌乱码转换器</span>
+    <span class="tb raised" aria-hidden="true">_</span>
+    <span class="tb raised" aria-hidden="true">□</span>
+    <span class="tb raised" aria-hidden="true">×</span>
+  </div>
+  <div class="body">
+    <fieldset class="grp">
+      <legend>转换方向</legend>
+      <div class="modes">
+        <button id="m-auto" class="m on">自动判断</button>
+        <button id="m-enc" class="m">中文 → 乱码</button>
+        <button id="m-dec" class="m">乱码 → 中文</button>
+      </div>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>输入</legend>
+      <textarea id="in" aria-label="输入" placeholder="粘贴文字，结果实时显示在下方">我这里搞定了</textarea>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>输出</legend>
+      <textarea id="out" aria-label="输出" readonly></textarea>
+      <div class="tools"><button class="copy" id="copy">复制结果</button></div>
+    </fieldset>
+    <fieldset class="grp">
+      <legend>说明</legend>
+      <p class="note">一字对一字，映射表固定，同一个字永远变成同一个乱码。标点、数字、字母保持不变。乱码取自扩展A/B区，如显示为方框，请换用带 SimSun-ExtB / 花园明朝 / 思源宋体 的设备或字体。这是固定替换，不是加密。</p>
+    </fieldset>
+    <div class="status">
+      <span class="thin l" id="stat"></span>
+      <span class="thin" id="cnt"></span>
+    </div>
+  </div>
+</div>
+</main>
+<div class="tray">
+  <div class="start raised"><i class="flag"></i>开始</div>
+  <div class="task sunken dither">大神牌乱码转换器</div>
+  <div class="clock thin" id="clock"></div>
+</div>
+<script>
+(function(){
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function shuffle(arr,seed){var r=mulberry32(seed);for(var i=arr.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var x=arr[i];arr[i]=arr[j];arr[j]=x}return arr}
+
+  var F=new Map(),B=new Map();
+  (function build(){
+    var seen=new Set(),src=[],c;
+    try{
+      var d=new TextDecoder('gb2312');
+      for(var hi=0xB0;hi<=0xF7;hi++)for(var lo=0xA1;lo<=0xFE;lo++){
+        var s=d.decode(new Uint8Array([hi,lo]));
+        c=s.codePointAt(0);
+        if(s.length===1&&c>=0x4E00&&c<=0x9FFF&&!seen.has(c)){seen.add(c);src.push(c)}
+      }
+    }catch(e){}
+    for(c=0x4E00;c<=0x9FFF;c++)if(!seen.has(c))src.push(c);
+    var A=[],X=[];
+    for(c=0x3400;c<=0x4DB5;c++)A.push(c);
+    for(var i=0;i<src.length-A.length;i++)X.push(0x20000+i);
+    shuffle(A,20260101);shuffle(X,20260102);
+    var tg=A.concat(X);
+    for(var k=0;k<src.length;k++){
+      var f=String.fromCodePoint(src[k]),t=String.fromCodePoint(tg[k]);
+      F.set(f,t);B.set(t,f);
+    }
+  })();
+
+  var mode='auto';
+  var $in=document.getElementById('in'),$out=document.getElementById('out'),$stat=document.getElementById('stat'),$cnt=document.getElementById('cnt');
+  var btns={auto:document.getElementById('m-auto'),enc:document.getElementById('m-enc'),dec:document.getElementById('m-dec')};
+
+  function run(){
+    var text=$in.value,m=mode;
+    if(m==='auto'){
+      var nb=0,nf=0;
+      for(var ch of text){if(B.has(ch))nb++;else if(F.has(ch))nf++}
+      m=nb>nf?'dec':'enc';
+    }
+    var map=m==='enc'?F:B,res='',n=0;
+    for(var ch2 of text){
+      if(map.has(ch2)){res+=map.get(ch2);n++}else res+=ch2;
+    }
+    $out.value=res;
+    $stat.textContent=m==='enc'?'中文 → 乱码':'乱码 → 中文';
+    $cnt.textContent='已转换 '+n+' 字';
+  }
+  function setMode(m){
+    mode=m;
+    for(var k in btns)btns[k].classList.toggle('on',k===m);
+    run();
+  }
+  btns.auto.onclick=function(){setMode('auto')};
+  btns.enc.onclick=function(){setMode('enc')};
+  btns.dec.onclick=function(){setMode('dec')};
+  $in.addEventListener('input',run);
+  document.getElementById('copy').onclick=function(){
+    var b=this;
+    function done(t){b.textContent=t;setTimeout(function(){b.textContent='复制结果'},1200)}
+    try{
+      navigator.clipboard.writeText($out.value).then(function(){done('已复制')},function(){fallback()});
+    }catch(e){fallback()}
+    function fallback(){
+      try{$out.select();document.execCommand('copy');done('已复制')}catch(e){done('请手动复制')}
+    }
+  };
+  function tick(){
+    var d=new Date(),p=function(n){return n<10?'0'+n:''+n};
+    document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes());
+  }
+  tick();setInterval(tick,15000);
+  run();
+})();
+</script>
+</body>
+</html>
